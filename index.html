@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Shoe Try-On</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Vendored classic scripts served from public/ (they define globals; Vite copies them as-is).
+       three.js r131 is the version the WebAR.rocks helper is written against: do not swap it for
+       the npm `three` package without porting the helper. -->
+  <script src="lib/webarrocks/WebARRocksHand.js"></script>
+  <script src="lib/three/three.min.js"></script>
+  <script src="lib/three/GLTFLoader.js"></script>
+  <script src="lib/webarrocks/HandTrackerThreeHelper.js"></script>
+  <script src="lib/webarrocks/OneEuroLMStabilizer.js"></script>
+
+  <script type="module" crossorigin src="./assets/index-CIa5XMzY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-MPuO5rfB.css">
+</head>
+<body>
+  <!-- Camera source. Must stay in the DOM (not display:none) for iOS to keep decoding frames.
+       playsinline + muted + autoplay are mandatory for inline camera playback on iOS Safari. -->
+  <video id="cameraVideo" playsinline webkit-playsinline muted autoplay></video>
+
+  <canvas id="videoCanvas"></canvas>
+  <canvas id="arCanvas"></canvas>
+
+  <!-- guidance shown while no foot is tracked -->
+  <div id="hint" class="hidden">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-6 0-9 7-9 15 0 9 4 14 4 22 0 8 4 15 11 15s10-6 10-12c0-7-5-10-5-18 0-6 3-9 3-13 0-6-6-9-14-9z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="12" r="4" fill="currentColor"/><circle cx="51" cy="20" r="3" fill="currentColor"/></svg>
+    <p>Point the camera at your feet</p>
+    <small>Hold the phone at waist height · good light · both feet in view</small>
+  </div>
+
+  <div id="bottom">
+    <div id="catalog"></div>
+    <button id="captureBtn" aria-label="Take photo"><span></span></button>
+  </div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <div id="loadingText">Loading…</div>
+    <!-- user gesture gate for the camera (shown by main.js when config.requireTapToStart) -->
+    <button id="startBtn" hidden>Start try-on</button>
+    <small id="startNote" hidden>We'll ask for camera access. Nothing is uploaded.</small>
+  </div>
+
+  <div id="photo">
+    <img alt="Your try-on photo">
+    <div class="actions">
+      <button id="closePhoto">Close</button>
+      <button id="saveBtn">Save</button>
+      <button id="shareBtn" hidden>Share</button>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="toast"></div>
+  <div id="stats" hidden></div>
+</body>
+</html>
